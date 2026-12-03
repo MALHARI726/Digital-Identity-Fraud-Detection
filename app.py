@@ -1,12 +1,15 @@
 
 import os
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, send_from_directory
 from backend.routes.upload import upload_bp
 from backend.routes.extract import extract_bp
 
 app = Flask(__name__)
-
+FRONTEND_FOLDER = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "frontend"
+)
 # Upload configuration
 app.config["UPLOAD_FOLDER"] = os.path.join(
     app.root_path, "uploads"
@@ -22,11 +25,12 @@ app.register_blueprint(extract_bp)
 
 @app.route("/", methods=["GET"])
 def home():
-    return jsonify({
-        "project": "VERIDEX",
-        "message": "Digital Identity Fraud Detection API is running",
-        "status": "success"
-    }), 200
+    return send_from_directory(FRONTEND_FOLDER, "index.html")
+
+
+@app.route("/<path:filename>", methods=["GET"])
+def frontend_files(filename):
+    return send_from_directory(FRONTEND_FOLDER, filename)
 
 
 @app.route("/health", methods=["GET"])
