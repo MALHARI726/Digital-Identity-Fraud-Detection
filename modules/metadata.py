@@ -2,11 +2,13 @@
 import os
 import hashlib
 from datetime import datetime
+
 from PIL import Image, ExifTags
+import fitz
 
 
 def calculate_file_hash(file_path):
-    """Generate SHA-256 hash of the uploaded document."""
+    """Generate SHA-256 hash of the document."""
 
     sha256 = hashlib.sha256()
 
@@ -18,7 +20,7 @@ def calculate_file_hash(file_path):
 
 
 def extract_metadata(file_path):
-    """Extract image metadata for forensic analysis."""
+    """Extract metadata from image or PDF documents."""
 
     if not os.path.isfile(file_path):
         return {
@@ -27,52 +29,72 @@ def extract_metadata(file_path):
         }
 
     try:
-        with Image.open(file_path) as image:
+        extension = os.path.splitext(file_path)[1].lower()
 
-            metadata = {
-                "filename": os.path.basename(file_path),
-                "file_size": round(os.path.getsize(file_path) / 1024, 2),
-                "file_hash": calculate_file_hash(file_path),
-                "image_format": image.format,
-                "image_width": image.width,
-                "image_height": image.height,
-                "color_mode": image.mode,
-                "last_modified": datetime.fromtimestamp(
-                    os.path.getmtime(file_path)
-                ).strftime("%Y-%m-%d %H:%M:%S"),
-                "exif_data": {},
-                "warnings": []
-            }
+        metadata = {
+            "filename": os.path.basename(file_path),
+            "file_size_kb": round(
+                os.path.getsize(file_path) / 1024, 2
+            ),
+            "file_hash": calculate_file_hash(file_path),
+            "last_modified": datetime.fromtimestamp(
+                os.path.getmtime(file_path)
+            ).strftime("%Y-%m-%d %H:%M:%S"),
+            "file_format": extension.replace(".", "").upper(),
+            "exif_data": {},
+            "warnings": []
+        }
 
-            # Extract EXIF information
-            exif_data = image.getexif()
+        if extension == ".pdf":
 
-            for tag_id, value in exif_data.items():
+            with fitz.open(file_path) as document:
 
-                tag_name = ExifTags.TAGS.get(
-                    tag_id, str(tag_id)
-                )
+                metadata["page_count"] = len(document)
+                metadata["pdf_metadata"] = document.metadata or {}
 
-                metadata["exif_data"][tag_name] = str(value)
+                if not document.metadata:
+                    metadata["warnings"].append(
+                        "No PDF metadata found."
+                    )
 
-            # Check metadata availability
-            if not exif_data:
-                metadata["warnings"].append(
-                    "No EXIF metadata found."
-                )
+        elif extension in {".png", ".jpg", ".jpeg"}:
 
-            if image.width < 300 or image.height < 300:
-                metadata["warnings"].append(
-                    "Low image resolution detected."
-                )
+            with Image.open(file_path) as image:
 
-            return {
-                "success": True,
-                "metadata": metadata
-            }
+                metadata["image_width"] = image.width
+                metadata["image_height"] = image.height
+                metadata["image_format"] = image.format
+                metadata["color_mode"] = image.mode
+
+                exif = image.getexif()
+
+                for tag_id, value in exif.items():
+
+                    tag_name = ExifTags.TAGS.get(
+                        tag_id, str(tag_id)
+                    )
+
+                    metadata["exif_data"][tag_name] = str(value)
+
+                if not exif:
+                    metadata["warnings"].append(
+                        "No EXIF metadata found."
+                    )
+
+                if image.width < 300 or image.height < 300:
+                    metadata["warnings"].append(
+                        "Low image resolution detected."
+                    )
+
+        else:
+            raise ValueError("Unsupported file format.")
+
+        return {
+            "success": True,
+            "metadata": metadata
+        }
 
     except Exception as error:
-
         return {
             "success": False,
             "error": str(error)
