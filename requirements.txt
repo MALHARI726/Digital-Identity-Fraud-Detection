@@ -1,0 +1,8 @@
+Flask
+pytesseract
+Pillow
+opencv-python
+numpy
+PyMuPDF
+reportlab
+python-dotenv

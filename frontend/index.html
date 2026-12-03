@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERIDEX | Identity Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">◈ VERIDEX</h2>
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a class="active" href="#overview">▦ Dashboard</a>
+            <a href="#upload">♙ KYC Verification</a>
+            <a href="#upload">▤ Documents</a>
+            <a href="#analysis">◉ Deepfake Detection</a>
+            <a href="#analysis">⬡ Fraud Analysis</a>
+            <a href="#activity">◷ Audit Trail</a>
+        </nav>
+
+        <div class="system-status">
+            <span class="dot"></span>
+            System Operational
+            <small>VERIDEX Prototype</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Identity Intelligence / Dashboard</p>
+                <h2>Verification Overview</h2>
+            </div>
+
+            <div class="top-status">
+                <span class="online-dot"></span>
+                AI Engine
+                <strong>Prototype</strong>
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats" id="overview">
+
+            <div class="stat-card">
+                <span>Documents Processed</span>
+                <h2 id="processed">0</h2>
+                <small>Total submissions</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Verified Documents</span>
+                <h2 id="verified">--</h2>
+                <small>Awaiting backend</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Flagged Documents</span>
+                <h2 id="flagged">--</h2>
+                <small>Awaiting backend</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending Reviews</span>
+                <h2 id="pending">0</h2>
+                <small>Current session</small>
+            </div>
+
+        </section>
+
+        <!-- MAIN WORKSPACE -->
+        <section class="workspace">
+
+            <!-- DOCUMENT UPLOAD -->
+            <div class="panel upload-panel" id="upload">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Document Verification</h3>
+                        <p>Upload identity credentials</p>
+                    </div>
+                    <span class="tag">KYC</span>
+                </div>
+
+                <label class="upload-area" for="document">
+
+                    <div class="upload-icon">⇧</div>
+
+                    <h3>Upload Your Document</h3>
+
+                    <p>Choose an identity document</p>
+
+                    <span class="browse-btn">Browse Files</span>
+
+                    <small>Supported: JPG, PNG, PDF | Maximum 10 MB</small>
+
+                    <input
+                        type="file"
+                        id="document"
+                        accept=".jpg,.jpeg,.png,.pdf"
+                    >
+
+                </label>
+
+                <div id="fileInfo" class="file-info">
+    <span id="fileName">No document selected</span>
+</div>
+
+                <div id="preview" class="preview">
+                    <p>Document preview will appear here</p>
+                </div>
+
+                <button id="removeBtn" class="remove-btn" hidden>
+                    Remove Document
+                </button>
+
+                <button id="analyzeBtn" class="analyze-btn">
+                    Analyze Document →
+                </button>
+
+                <p id="message" class="message">
+                    Select a document to begin.
+                </p>
+
+            </div>
+
+            <!-- EXTRACTED DATA -->
+            <div class="panel extracted-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Extracted KYC Data</h3>
+                        <p>Identity information</p>
+                    </div>
+                    <span class="tag">OCR</span>
+                </div>
+
+                <div class="data-item">
+                    <span>Full Name</span>
+                    <strong id="fullName">Awaiting analysis</strong>
+                </div>
+
+                <div class="data-item">
+                    <span>Document Number</span>
+                    <strong>Awaiting analysis</strong>
+                </div>
+
+                <div class="data-item">
+                    <span>Date of Birth</span>
+                    <strong>Awaiting analysis</strong>
+                </div>
+
+                <div class="data-item">
+                    <span>Document Type</span>
+                    <strong id="documentType">Not selected</strong>
+                </div>
+
+                <div class="data-item">
+                    <span>OCR Status</span>
+                    <strong class="pending-text">Pending</strong>
+                </div>
+
+                <div id="analysis" class="analysis-box">
+                    <h4>Forensic Analysis</h4>
+                    <p>Visual integrity: Awaiting analysis</p>
+                    <p>Metadata analysis: Awaiting analysis</p>
+                    <p>Deepfake detection: Awaiting analysis</p>
+                </div>
+                <div class="data-item">
+    <span>OCR Extracted Text</span>
+</div>
+
+<pre id="ocrText" class="ocr-output">No text extracted yet.</pre>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM PANELS -->
+        <section class="bottom-grid">
+
+            <div class="panel validation-panel">
+                <h3>Validation Checks</h3>
+
+                <div class="check-item">
+                    <span>Document Upload</span>
+                    <strong id="uploadCheck">Pending</strong>
+                </div>
+
+                <div class="check-item">
+                    <span>File Format</span>
+                    <strong id="formatCheck">Pending</strong>
+                </div>
+
+                <div class="check-item">
+                    <span>OCR Verification</span>
+                    <strong>Pending</strong>
+                </div>
+
+                <div class="check-item">
+                    <span>Visual Integrity</span>
+                    <strong>Pending</strong>
+                </div>
+
+                <div class="check-item">
+                    <span>Metadata Analysis</span>
+                    <strong>Pending</strong>
+                </div>
+            </div>
+
+            <div class="panel risk-panel">
+                <h3>Fraud Risk Assessment</h3>
+
+                <div class="risk-circle">
+                    --
+                </div>
+
+                <h4>Risk Score</h4>
+                <p>Waiting for backend analysis</p>
+
+                <div class="risk-status">
+                    No assessment available
+                </div>
+            </div>
+
+            <div class="panel activity-panel" id="activity">
+                <h3>Activity Timeline</h3>
+
+                <div id="timeline">
+                    <p>No activity recorded yet.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            VERIDEX © 2026 | AI-Powered Digital Identity Security
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
