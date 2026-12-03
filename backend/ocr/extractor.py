@@ -1,10 +1,8 @@
 
 import os
-import fitz
 import pytesseract
 
 from PIL import Image
-
 
 # Tesseract executable path
 pytesseract.pytesseract.tesseract_cmd = (
@@ -18,24 +16,32 @@ def extract_text(file_path):
 
     extracted_text = ""
 
+    # Image extraction
+    if extension in [".png", ".jpg", ".jpeg"]:
+
+        image = Image.open(file_path)
+        extracted_text = pytesseract.image_to_string(image)
+
     # PDF extraction
-    if extension == ".pdf":
+    elif extension == ".pdf":
+
+        # Import PyMuPDF only when a PDF is uploaded
+        import fitz
 
         document = fitz.open(file_path)
 
         try:
             for page_number, page in enumerate(document):
 
-                # Limit processing to first 5 pages
                 if page_number >= 5:
                     break
 
                 text = page.get_text().strip()
 
-                # Apply OCR if PDF page has little or no text
                 if len(text) < 30:
 
                     pix = page.get_pixmap(matrix=fitz.Matrix(2, 2))
+
                     image = Image.frombytes(
                         "RGB",
                         [pix.width, pix.height],
@@ -48,12 +54,6 @@ def extract_text(file_path):
 
         finally:
             document.close()
-
-    # Image extraction
-    elif extension in [".png", ".jpg", ".jpeg"]:
-
-        image = Image.open(file_path)
-        extracted_text = pytesseract.image_to_string(image)
 
     else:
         raise ValueError("Unsupported file format")
