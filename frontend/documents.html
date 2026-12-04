@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERIDEX | Documents</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2 class="logo">◈ VERIDEX</h2>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav>
+            <a href="index.html">▦ Dashboard</a>
+            <a href="kyc.html">♙ KYC Verification</a>
+            <a href="documents.html">▤ Documents</a>
+            <a href="deepfake.html">◉ Deepfake Detection</a>
+            <a href="fraud.html">⬡ Fraud Analysis</a>
+            <a href="audit.html">◷ Audit Trail</a>
+        </nav>
+        <div class="system-status"><span class="dot"></span> System Operational</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Identity Intelligence / Documents</p>
+                <h1>Document Management</h1>
+            </div>
+            <a href="kyc.html" class="primary-btn">+ Upload Document</a>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Documents</span>
+                <h2 id="docTotal">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2 id="docPending">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Verified</span>
+                <h2 id="docVerified">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Flagged</span>
+                <h2 id="docFlagged">0</h2>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h3>Uploaded Documents</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>File Type</th>
+                            <th>Upload Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentTable">
+                        <tr>
+                            <td colspan="4">No documents uploaded yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

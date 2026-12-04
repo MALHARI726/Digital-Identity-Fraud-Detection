@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERIDEX | Fraud Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2 class="logo">◈ VERIDEX</h2>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav>
+            <a href="index.html">▦ Dashboard</a>
+            <a href="kyc.html">♙ KYC Verification</a>
+            <a href="documents.html">▤ Documents</a>
+            <a href="deepfake.html">◉ Deepfake Detection</a>
+            <a href="fraud.html">⬡ Fraud Analysis</a>
+            <a href="audit.html">◷ Audit Trail</a>
+        </nav>
+        <div class="system-status"><span class="dot"></span> System Operational</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Identity Intelligence / Fraud</p>
+                <h1>Fraud Risk Analysis</h1>
+            </div>
+            <span class="tag">RISK MONITORING</span>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Records</span>
+                <h2 id="fraudTotal">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Pending Analysis</span>
+                <h2 id="fraudPending">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Verified</span>
+                <h2 id="fraudVerified">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Flagged</span>
+                <h2 id="fraudFlagged">0</h2>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <div class="panel risk-panel">
+                <h3>Fraud Risk Score</h3>
+                <div class="risk-circle">--</div>
+                <h3>Not Available</h3>
+                <p class="muted">
+                    A genuine risk score will be supplied by
+                    the backend analysis model.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Risk Indicators</h3>
+                <div class="data-item">
+                    <span>Document Integrity</span>
+                    <strong>Awaiting analysis</strong>
+                </div>
+                <div class="data-item">
+                    <span>Identity Consistency</span>
+                    <strong>Awaiting analysis</strong>
+                </div>
+                <div class="data-item">
+                    <span>Image Authenticity</span>
+                    <strong>Awaiting analysis</strong>
+                </div>
+                <div class="data-item">
+                    <span>Metadata Review</span>
+                    <strong>Awaiting analysis</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h3>Risk Assessment Summary</h3>
+            <p class="muted">
+                No automated fraud assessment is available yet.
+                Connect the backend to display actual results.
+            </p>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

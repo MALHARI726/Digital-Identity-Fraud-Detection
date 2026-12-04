@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERIDEX | Deepfake Detection</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2 class="logo">◈ VERIDEX</h2>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav>
+            <a href="index.html">▦ Dashboard</a>
+            <a href="kyc.html">♙ KYC Verification</a>
+            <a href="documents.html">▤ Documents</a>
+            <a href="deepfake.html">◉ Deepfake Detection</a>
+            <a href="fraud.html">⬡ Fraud Analysis</a>
+            <a href="audit.html">◷ Audit Trail</a>
+        </nav>
+        <div class="system-status"><span class="dot"></span> System Operational</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Identity Intelligence / Deepfake</p>
+                <h1>Deepfake Detection</h1>
+            </div>
+            <span class="tag">IMAGE FORENSICS</span>
+        </header>
+
+        <section class="workspace">
+            <div class="panel">
+                <h3>Image Authenticity Analysis</h3>
+                <p class="muted">Choose a sample image for the analysis interface.</p>
+
+                <input type="file" id="deepfakeFile"
+                    accept="image/png,image/jpeg">
+
+                <div id="deepfakePreview" class="preview">
+                    Image preview will appear here
+                </div>
+
+                <button class="primary-btn full-btn" id="deepfakeButton">
+                    Start Analysis
+                </button>
+
+                <p id="deepfakeMessage" class="message">
+                    Detection model not connected.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Analysis Results</h3>
+                <div class="risk-circle">--</div>
+                <h3>Authenticity Score</h3>
+                <p class="muted">Awaiting trained model analysis.</p>
+
+                <div class="analysis-box">
+                    <p>Image Integrity: Not analyzed</p>
+                    <p>Manipulation Indicators: Not analyzed</p>
+                    <p>Model Confidence: Not available</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

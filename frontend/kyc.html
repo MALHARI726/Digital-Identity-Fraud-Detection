@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERIDEX | KYC Verification</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2 class="logo">◈ VERIDEX</h2>
+        <p class="menu-heading">MAIN MENU</p>
+        <nav>
+            <a href="index.html">▦ Dashboard</a>
+            <a href="kyc.html">♙ KYC Verification</a>
+            <a href="documents.html">▤ Documents</a>
+            <a href="deepfake.html">◉ Deepfake Detection</a>
+            <a href="fraud.html">⬡ Fraud Analysis</a>
+            <a href="audit.html">◷ Audit Trail</a>
+        </nav>
+        <div class="system-status">
+            <span class="dot"></span> System Operational
+            <small>VERIDEX Prototype</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Identity Intelligence / KYC</p>
+                <h1>KYC Verification</h1>
+            </div>
+            <span class="tag">DOCUMENT VERIFICATION</span>
+        </header>
+
+        <section class="workspace">
+            <div class="panel">
+                <h3>Upload Identity Document</h3>
+                <p class="muted">Select a sample JPG, PNG or PDF file.</p>
+
+                <label class="upload-area" for="kycFile">
+                    <div class="upload-icon">⇧</div>
+                    <h3>Upload Your Document</h3>
+                    <p>Click to browse files</p>
+                    <span class="browse-btn">Browse Files</span>
+                    <small>Maximum file size: 10 MB</small>
+                </label>
+
+                <input type="file" id="kycFile"
+                    accept=".jpg,.jpeg,.png,.pdf"
+                    hidden>
+
+                <p id="kycFileName" class="file-info">
+                    No document selected
+                </p>
+
+                <div id="kycPreview" class="preview">
+                    Document preview will appear here
+                </div>
+
+                <button id="saveDocument" class="primary-btn full-btn" disabled>
+                    Submit Document
+                </button>
+
+                <button id="removeDocument" class="remove-btn full-btn" hidden>
+                    Remove Document
+                </button>
+
+                <p id="kycMessage" class="message">
+                    Select a document to begin.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Extracted KYC Information</h3>
+
+                <div class="data-item">
+                    <span>Full Name</span>
+                    <strong>Awaiting OCR</strong>
+                </div>
+                <div class="data-item">
+                    <span>Document Number</span>
+                    <strong>Awaiting OCR</strong>
+                </div>
+                <div class="data-item">
+                    <span>Date of Birth</span>
+                    <strong>Awaiting OCR</strong>
+                </div>
+                <div class="data-item">
+                    <span>Document Type</span>
+                    <strong id="kycType">Not selected</strong>
+                </div>
+                <div class="data-item">
+                    <span>OCR Status</span>
+                    <strong>Backend Pending</strong>
+                </div>
+
+                <div class="analysis-box">
+                    <h3>Validation Checks</h3>
+                    <p id="fileCheck">File selection: Pending</p>
+                    <p id="formatCheck">File format: Pending</p>
+                    <p id="sizeCheck">File size: Pending</p>
+                    <p>OCR: Awaiting backend</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
